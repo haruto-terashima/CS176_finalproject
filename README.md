@@ -104,13 +104,13 @@ Detected text regions are grouped into rows using bounding box coordinates. Regu
 - Anaconda or Miniconda
 - Git
 - Internet connection
-- Gemini API key (optional)
+- Gemini API key (optional when using Mock Mode)
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/MenuLens.git
-cd MenuLens
+git clone https://github.com/haruto-terashima/CS176_finalproject.git
+cd CS176_finalproject
 ```
 
 ### 2. Create the Conda environment
@@ -124,19 +124,25 @@ conda activate menulens
 
 Create a `.env` file using `.env.example` as a template.
 
-**Windows:**
+**Windows (Command Prompt / Anaconda Prompt):**
 
-```bash
+```cmd
 copy .env.example .env
 ```
 
-**macOS / Linux:**
+**Windows (PowerShell):**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux / WSL:**
 
 ```bash
 cp .env.example .env
 ```
 
-For full functionality, obtain an API key from [Google AI Studio](https://aistudio.google.com/app/apikey) and configure `.env`:
+For full functionality, obtain your own API key from [Google AI Studio](https://aistudio.google.com/app/apikey) and configure `.env`:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
@@ -144,14 +150,19 @@ GEMINI_MODEL=gemini-2.5-flash
 MOCK_MODE=false
 ```
 
-To use the application without an API key:
+To use the application without a Gemini API key:
 
 ```env
 GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash
 MOCK_MODE=true
 ```
 
-Mock Mode supports OCR, menu parsing, manual correction, image lookup, and digital menu display without AI-generated food research.
+Mock Mode supports OCR, menu parsing, manual correction, reference image lookup, and digital menu display without AI-generated food research.
+
+Internet access may still be required for OCR model downloads and Wikimedia Commons image retrieval.
+
+Do not commit your `.env` file or share your API key.
 
 ### 4. Run the application
 
